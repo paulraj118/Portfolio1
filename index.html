@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulraj P | Portfolio</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            color: #fff;
+            background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.7)),
+                url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1950&q=100")
+                center/cover no-repeat fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Floating Particles */
+        .particles span {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(110vh) scale(0.4);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(-10vh) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Glass Card */
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            padding: 50px 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            animation: fadeIn 1.6s ease;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Animated Text */
+        .role {
+            font-size: 20px;
+            margin-top: 8px;
+            color: #dcdcdc;
+            min-height: 28px;
+        }
+
+        .contact {
+            margin-top: 18px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 38px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            transition: 0.35s ease;
+            box-shadow: 0 10px 30px rgba(0, 114, 255, 0.5);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            background: linear-gradient(135deg, #9a00ff, #ff008c);
+            box-shadow: 0 15px 40px rgba(255, 0, 140, 0.7);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            position: absolute;
+            bottom: 15px;
+            font-size: 13px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating particles -->
+    <div class="particles">
+        <script>
+            for (let i = 0; i < 30; i++) {
+                let span = document.createElement("span");
+                span.style.left = Math.random() * 100 + "%";
+                span.style.animationDelay = Math.random() * 8 + "s";
+                span.style.opacity = Math.random();
+                document.body.appendChild(span);
+            }
+        </script>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card">
+        <h1>Paulraj P</h1>
+        <p class="role" id="typing"></p>
+
+        <p class="contact">
+            📞 8012424220 &nbsp; | &nbsp; ✉️ paulraj112003@gmail.com
+        </p>
+
+        <div class="buttons">
+            <a href="projects.html" class="btn">Projects</a>
+            <a href="About us .html" class="btn">About Me</a>
+            <a href="certifications.html" class="btn">Certifications</a>
+            <a href="https://github.com/paulraj118" class="btn" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/paulraj-p-238402293" class="btn" target="_blank">LinkedIn</a>
+        </div>
+    </div>
+
+    <footer>© 2025 Paulraj P | Portfolio</footer>
+
+    <!-- Letter Animation Script -->
+    <script>
+        const texts = [
+            "Web Developer",
+            "Programmer",
+            "Tech Enthusiast"
+        ];
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const speed = 80;
+        const pause = 1200;
+        const element = document.getElementById("typing");
+
+        function typeEffect() {
+            const current = texts[textIndex];
+            if (!isDeleting) {
+                element.textContent = current.slice(0, charIndex++);
+                if (charIndex > current.length) {
+                    setTimeout(() => isDeleting = true, pause);
+                }
+            } else {
+                element.textContent = current.slice(0, charIndex--);
+                if (charIndex < 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                }
+            }
+            setTimeout(typeEffect, isDeleting ? speed / 2 : speed);
+        }
+
+        typeEffect();
+    </script>
+
+</body>
+</html>

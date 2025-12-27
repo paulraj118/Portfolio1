@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Paulraj P</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1950&q=100")
+                center/cover no-repeat fixed;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 950px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.5s ease;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00eaff, #9a00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        /* ✅ SKILLS GRID – FIXED SIZE */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 per row */
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .skill-box {
+            height: 70px;              /* SAME HEIGHT */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            transition: 0.3s ease;
+        }
+
+        .skill-box span {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: linear-gradient(135deg, #00eaff, #9a00ff);
+            box-shadow: 0 10px 25px rgba(0, 234, 255, 0.4);
+        }
+
+        .btn-group {
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            background: linear-gradient(135deg, #00eaff, #0084ff, #9a00ff);
+            background-size: 300% 300%;
+            animation: glow 6s ease infinite;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 6px 20px rgba(0, 200, 255, 0.7);
+        }
+
+        @keyframes glow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 📱 RESPONSIVE */
+        @media (max-width: 900px) {
+            .skills {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .skills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <h1>About Me</h1>
+
+        <p>
+            Hello! I’m <strong>Paulraj P</strong>, a passionate <strong>Data Science graduate</strong> with hands-on
+            experience in machine learning, data analysis, and predictive modeling.
+            I enjoy transforming raw data into meaningful insights and building intelligent systems.
+        </p>
+
+        <p>
+            I have completed an <strong style="color:#00eaff;">internship at Sharpend Mind Technology</strong>, where I
+            worked on real-world datasets, built ML models, and created insightful dashboards.
+        </p>
+
+        <p>
+            I am a quick learner, team player, and continuously improving my skills through projects,
+            certifications, and hands-on experimentation.
+        </p>
+
+        <h2>Technical Skills</h2>
+
+        <div class="skills">
+            <div class="skill-box"><span>Python</span></div>
+            <div class="skill-box"><span>SQL</span></div>
+            <div class="skill-box"><span>Machine Learning</span></div>
+            <div class="skill-box"><span>JavaScript</span></div>
+            <div class="skill-box"><span>React JS</span></div>
+
+            <div class="skill-box"><span>Power BI</span></div>
+            <div class="skill-box"><span>Data Analysis</span></div>
+            <div class="skill-box"><span>EDA</span></div>
+            <div class="skill-box"><span>HTML / CSS</span></div>
+            <div class="skill-box"><span>PHP</span></div>
+        </div>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn">⬅ Home</a>
+            <a href="projects.html" class="btn">Projects</a>
+            <a href="certifications.html" class="btn">Certifications</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

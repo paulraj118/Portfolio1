@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulraj P - Certifications</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1950&q=100")
+                center/cover no-repeat fixed;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        header h1 {
+            font-size: 52px;
+            font-weight: 600;
+        }
+
+        header p {
+            opacity: 0.85;
+            margin-top: 10px;
+        }
+
+        .cert-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 15px 40px rgba(0, 255, 200, 0.4);
+        }
+
+        .cert-card h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .issuer {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: rgba(0, 255, 200, 0.2);
+            color: #00ffd5;
+        }
+
+        .cert-card p {
+            margin-top: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Certificate Image */
+        .cert-image {
+            margin-top: 18px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cert-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .cert-image:hover img {
+            transform: scale(1.08);
+        }
+
+        .back-wrapper {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            background: linear-gradient(135deg, #00eaff, #0084ff, #9a00ff, #ff008c);
+            background-size: 400% 400%;
+            animation: neonShift 6s ease infinite;
+            box-shadow: 0px 4px 18px rgba(0, 200, 255, 0.5);
+        }
+
+        .back-btn:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes neonShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<header>
+    <h1>Certifications</h1>
+    <p>Industry-Oriented Courses & Professional Learning</p>
+</header>
+
+<section class="cert-container">
+
+    <!-- MongoDB Certificate -->
+    <div class="cert-card">
+        <h2>MongoDB and the Document Model</h2>
+        <div class="issuer">Issued by: MongoDB Inc. (ICT Academy)</div>
+        <span class="status">Completed</span>
+
+        <p>
+            Successfully completed the MongoDB and the Document Model course, gaining a strong
+            understanding of NoSQL databases, document-based data modeling, collections,
+            and schema design. Learned how MongoDB efficiently stores and retrieves data
+            using BSON documents, and how it supports scalable, high-performance applications.
+        </p>
+
+        <div class="cert-image">
+            <img src="./mango 1.png" alt="MongoDB Certificate">
+        </div>
+    </div>
+
+    <!-- UI Path -->
+    <div class="cert-card">
+        <h2>UI Path (RPA)</h2>
+        <div class="issuer">Diploma Certification</div>
+        <span class="status">Completed</span>
+
+        <p>
+            Gained foundational knowledge in Robotic Process Automation using UI Path,
+            including workflow creation, selectors, debugging techniques, and automating
+            repetitive business processes to improve productivity.
+        </p>
+    </div>
+
+    <!-- Web Developer -->
+    <div class="cert-card">
+        <h2>Web Developer</h2>
+        <div class="issuer">Issued by: TN Skills</div>
+        <span class="status">Pursuing</span>
+
+        <p>
+            Currently developing full-stack web development skills using HTML, CSS,
+            JavaScript, and modern frameworks. Focused on responsive design, UI/UX,
+            and real-world project implementation.
+        </p>
+    </div>
+
+</section>
+
+<div class="back-wrapper">
+    <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulraj P | Portfolio</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --neon-blue: #4facfe;
+    --neon-purple: #9b5cff;
+    --neon-pink: #ff4ecd;
+    --neon-cyan: #00f2fe;
+    --glass: rgba(255, 255, 255, 0.08);
+    --text-soft: #cfcfe8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Background image */
+    background: 
+        linear-gradient(rgba(5,0,30,0.75), rgba(5,0,30,0.75)),
+        url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1950&q=100")
+        center/cover no-repeat fixed;
+}
+
+/* Floating particles */
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particles span {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: linear-gradient(var(--neon-cyan), var(--neon-pink));
+    border-radius: 50%;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(110vh) scale(0.4);
+    }
+    to {
+        transform: translateY(-10vh) scale(1);
+    }
+}
+
+/* Main Glass Container */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 65px 55px;
+    border-radius: 25px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 60px rgba(155, 92, 255, 0.45);
+    animation: fadeZoom 1.6s ease;
+}
+
+/* Glow pulse */
+.container::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,
+        var(--neon-blue),
+        var(--neon-purple),
+        var(--neon-pink)
+    );
+    filter: blur(35px);
+    opacity: 0.5;
+    z-index: -1;
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}
+
+h1 {
+    font-size: 60px;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: slideDown 1.3s ease;
+}
+
+.contact {
+    margin-top: 15px;
+    font-size: 18px;
+    color: var(--text-soft);
+}
+
+/* Buttons */
+.button-group {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 14px 38px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    background: linear-gradient(
+        135deg,
+        var(--neon-blue),
+        var(--neon-purple),
+        var(--neon-pink)
+    );
+    background-size: 300% 300%;
+    animation: gradientMove 6s ease infinite;
+    box-shadow: 0 0 20px rgba(155, 92, 255, 0.6);
+    transition: 0.35s ease;
+}
+
+.btn:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 0 40px rgba(255, 78, 205, 1);
+}
+
+/* Animations */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeZoom {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    h1 { font-size: 42px; }
+    .container { padding: 45px 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating particles -->
+<div class="particles"></div>
+
+<!-- Main content -->
+<div class="container">
+    <h1>Paulraj P</h1>
+    <p class="contact">📞 8012424220 | ✉️ paulraj112003@gmail.com</p>
+
+    <div class="button-group">
+        <a href="projects.html" class="btn">Projects</a>
+        <a href="about.html" class="btn">About Me</a>
+        <a href="certifications.html" class="btn">Certifications</a>
+        <a href="https://github.com/paulraj118" class="btn" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/paulraj-p-238402293" class="btn" target="_blank">LinkedIn</a>
+    </div>
+</div>
+
+<!-- Particle Script -->
+<script>
+const particles = document.querySelector(".particles");
+for (let i = 0; i < 30; i++) {
+    let span = document.createElement("span");
+    span.style.left = Math.random() * 100 + "%";
+    span.style.animationDelay = Math.random() * 8 + "s";
+    span.style.opacity = Math.random();
+    span.style.width = span.style.height = Math.random() * 6 + 4 + "px";
+    particles.appendChild(span);
+}
+</script>
+
+</body>
+</html>

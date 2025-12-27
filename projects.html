@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paulraj P - Projects</title>
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            color: white;
+            padding: 30px;
+            background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1950&q=100") center/cover no-repeat fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(270deg, #00eaff, #ff00ff, #ffea00, #00ff99, #00eaff);
+            background-size: 1000% 1000%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowText 10s ease infinite;
+            text-shadow: 0 0 15px rgba(0, 234, 255, 0.7), 0 0 30px rgba(255, 0, 255, 0.5);
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        @keyframes rainbowText {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 50%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .projects-container {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .project {
+            display: flex;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.5), 0 0 20px rgba(154, 0, 255, 0.4);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .project.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Project Image */
+        .project img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Project Content */
+        .project-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project h2 {
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00eaff, #0077ff, #9a00ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 6px rgba(0, 234, 255, 0.6);
+            letter-spacing: 0.8px;
+        }
+
+        .project ul {
+            margin-left: 20px;
+        }
+
+        .project ul li {
+            margin: 6px 0;
+            line-height: 1.6;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-block;
+            margin: 25px auto;
+            padding: 12px 28px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #00eaff, #0084ff, #9a00ff);
+            background-size: 300% 300%;
+            animation: neon 6s ease infinite;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0px 4px 18px rgba(0, 200, 255, 0.5);
+            transition: 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        @keyframes neon {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .project {
+                flex-direction: column;
+            }
+            .project img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Projects</h1>
+
+    <div class="projects-container">
+
+        <div class="project">
+            <img src="./movie.webp" alt="Movie Recommendation System">
+            <div class="project-content">
+                <h2>1. Movie Recommendation System</h2>
+                <ul>
+                    <li>Built using Python, Pandas, and Machine Learning algorithms</li>
+                    <li>Recommends movies based on user viewing patterns</li>
+                    <li>Used cosine similarity for content matching</li>
+                    <li>Clean UI built using HTML, CSS, Flask</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="project">
+            <img src="./parkin.webp" alt="Parkinson's Disease Prediction">
+            <div class="project-content">
+                <h2>2. Parkinson’s Disease Prediction using Machine Learning</h2>
+                <ul>
+                    <li>Developed using Python, Pandas, Scikit-learn</li>
+                    <li>Predicts Parkinson’s disease based on voice signal features</li>
+                    <li>Used Logistic Regression and Random Forest algorithms for prediction</li>
+                    <li>Includes data visualization to show feature importance and trends</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="project">
+            <img src="./tire project.jpg" alt="Raw Material Spillage Detection">
+            <div class="project-content">
+                <h2>3. Raw Material Spillage Detection</h2>
+                <ul>
+                    <li>Built using Python, OpenCV, and Machine Learning</li>
+                    <li>Detects raw material spillage in factory assembly lines</li>
+                    <li>Alerts staff in real-time and records spillage data for analysis</li>
+                    <li>Optimizes production safety and reduces material wastage</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="project">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Portfolio Website">
+            <div class="project-content">
+                <h2>4. Portfolio Website</h2>
+                <ul>
+                    <li>Fully responsive, animated portfolio website</li>
+                    <li>Advanced CSS animations and smooth UI</li>
+                    <li>Integrated GitHub and LinkedIn buttons</li>
+                    <li>Improved UX using modern typography & effects</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <center>
+        <a href="index.html" class="back-btn">⬅ Back to Home</a>
+    </center>
+
+    <script>
+        const projects = document.querySelectorAll('.project');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        projects.forEach(project => observer.observe(project));
+    </script>
+
+</body>
+</html>
